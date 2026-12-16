@@ -524,7 +524,7 @@ main > section {
   --pw: clamp(190px, 23vw, 272px);
   --step: 66%;
   position: relative;
-  height: calc(var(--pw) * 1.96 + 56px);
+  height: calc(var(--pw) * 2.1 + 56px);
   max-width: 580px;
   margin-inline: auto;
 }
@@ -532,7 +532,9 @@ main > section {
   position: absolute;
   inset: 6% 8%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, #e4b39533, transparent);
+  background:
+    radial-gradient(closest-side at 32% 55%, #7b4fd633, transparent),
+    radial-gradient(closest-side at 70% 45%, #e4b39533, transparent);
 }
 .uc-phone {
   position: absolute;
@@ -568,7 +570,7 @@ main > section {
 }
 .uc-phone-screen {
   position: relative;
-  aspect-ratio: 540 / 1055;
+  aspect-ratio: 720 / 1471;
   overflow: hidden;
   border-radius: 1.85rem;
   background: #000;
@@ -2388,4 +2390,18 @@ body {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
+
+.uc-badge {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 3px 9px;
+  vertical-align: middle;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }

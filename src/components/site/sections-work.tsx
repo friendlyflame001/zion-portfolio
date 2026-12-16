@@ -86,10 +86,10 @@ export function Hero() {
             aria-label="See UniConnect, the app Zion is building"
           >
             <img
-              src="/images/uniconnect/feed.jpeg"
+              src="/images/uniconnect/feed.webp"
               alt=""
-              width={540}
-              height={1055}
+              width={720}
+              height={1471}
               loading="lazy"
             />
             <span>

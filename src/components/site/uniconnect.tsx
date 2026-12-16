@@ -3,10 +3,13 @@ import { useInView, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   Apple,
+  BookOpen,
   Building2,
+  Clapperboard,
   Github,
   Globe,
   ImageDown,
+  MapPin,
   MessageCircle,
   Palette,
   Play,
@@ -32,6 +35,7 @@ type Screen = {
   points: string[];
   src: string;
   alt: string;
+  badge?: string;
 };
 
 /* To add a screen: drop a screenshot into public/images/uniconnect and add an entry here. */
@@ -39,54 +43,95 @@ const SCREENS: Screen[] = [
   {
     id: "feed",
     label: "Feed",
-    title: "A campus feed with stories and trending tags.",
-    copy: "Stories across the top, trending hashtags from your campus and a People in your level shelf above the posts, so the feed always starts with what your school is talking about.",
+    title: "A feed with stories and Reels, filtered to your campus.",
+    copy: "Switch between Feed and Reels, post a story, and choose who you see, from everyone to just your school. Every post has a Connect button, so meeting people takes one tap.",
     points: [
-      "Stories and campus posts",
-      "Trending hashtags with post counts",
-      "People in your level, one tap to connect",
+      "Feed and Reels tabs",
+      "Stories and an audience filter",
+      "Like, comment, repost, share and bookmark",
     ],
-    src: `${IMG}/feed.jpeg`,
-    alt: "UniConnect feed showing stories, trending hashtags, people in your level and a campus post",
+    src: `${IMG}/feed.webp`,
+    alt: "UniConnect feed with Feed and Reels tabs, a story button, an audience filter and posts with Connect buttons",
   },
   {
     id: "discover",
     label: "Discover",
-    title: "Find students by school, level and department.",
-    copy: "Search the network, then narrow by department, level and school. Results are grouped into shelves, like students in your department and level, with a Connect button on every card.",
+    title: "Find people, vendors, products and books.",
+    copy: "One search covers students and departments. Filter by department and level, check trending hashtags, and browse shelves of students in your department and year with a request button on every card.",
     points: [
-      "Search plus department, level and school filters",
-      "Connection requests in one tap",
-      "Shelves for your department and level",
+      "People, Vendors, Products and Books tabs",
+      "Department and level filters",
+      "Trending hashtags and connection requests",
     ],
-    src: `${IMG}/discover.jpeg`,
-    alt: "UniConnect Discover screen with search, filters and shelves of students in the same department and level",
+    src: `${IMG}/discover.webp`,
+    alt: "UniConnect Discover screen with search, People, Vendors, Products and Books tabs, trending hashtags and shelves of students",
   },
   {
-    id: "chat",
-    label: "Chat",
+    id: "marketplace",
+    label: "Marketplace",
+    title: "A student marketplace with verified vendors.",
+    copy: "Browse food, fashion and more from fellow students, with a CAC verified filter, category chips and a My shop button for anyone who wants to sell. Prices are shown, or you can contact the seller.",
+    points: [
+      "CAC verified filter and category chips",
+      "Product cards with price or contact for price",
+      "Open your own shop from the same screen",
+    ],
+    src: `${IMG}/market.webp`,
+    alt: "UniConnect marketplace with a CAC verified filter, category chips and product cards for food and fashion",
+  },
+  {
+    id: "inbox",
+    label: "Inbox",
     title: "Inbox, requests and communities in one place.",
-    copy: "Direct messages with last-message previews, message requests from new connections and community chats, all under a single Chat tab. Voice messages show right in the conversation list.",
+    copy: "Direct messages sit next to message requests and community chats under one Chat tab, with search across every conversation and a button to start a new one from anywhere.",
     points: [
       "Inbox, Requests and Communities tabs",
-      "Voice messages",
+      "Search chats and messages",
       "Start a new chat from anywhere",
     ],
-    src: `${IMG}/chat.jpeg`,
-    alt: "UniConnect chat inbox with tabs for inbox, requests and communities and a list of conversations",
+    src: `${IMG}/inbox.webp`,
+    alt: "UniConnect inbox with Inbox, Requests and Communities tabs, a search bar and a list of conversations",
+  },
+  {
+    id: "study",
+    label: "Study",
+    title: "A private study workspace with streaks.",
+    copy: "Course notebooks for PDFs and notes that stay private on your device. Only your activity dates sync, and logging three pages or saving a new note keeps your study streak alive.",
+    points: [
+      "Course notebooks for PDFs and notes",
+      "Study streaks on Nigeria time",
+      "Private by design: files stay on your device",
+    ],
+    src: `${IMG}/study.webp`,
+    alt: "UniConnect Study workspace with a study streak card and a form to create course notebooks",
+    badge: "New",
   },
   {
     id: "profile",
     label: "Profile",
-    title: "A verified academic identity.",
-    copy: "School, department and level sit front and centre next to your bio, posts and connection count, so people know exactly who they are connecting with.",
+    title: "An academic identity, front and centre.",
+    copy: "Your school, department and level sit under your name with a bio, interests and a one-tap route into your Study workspace, alongside your posts, followers and connections.",
     points: [
-      "School, department and level on every profile",
-      "Posts, reposts and connection count",
-      "Share, bookmarks and settings",
+      "Department and level on every profile",
+      "Posts, followers and connections",
+      "Quick link to the Study workspace",
     ],
-    src: `${IMG}/profile.jpeg`,
-    alt: "UniConnect profile showing school, department, level, posts and connection count",
+    src: `${IMG}/profile.webp`,
+    alt: "UniConnect profile with cover photo, department and level, bio, Study workspace button and post, follower and connection counts",
+  },
+  {
+    id: "map",
+    label: "Campus Map",
+    title: "Find your way around campus.",
+    copy: "A map of landmarks, study spots and campus services is on the way. The preview is an illustration only and does not ask for location access.",
+    points: [
+      "Libraries, unions and study spots",
+      "Campus services at a glance",
+      "No location access needed",
+    ],
+    src: `${IMG}/map.webp`,
+    alt: "UniConnect Campus Map preview showing landmarks such as the main library, student union, science block and cafeteria",
+    badge: "Coming soon",
   },
 ];
 
@@ -134,6 +179,21 @@ const FEATURES: Feature[] = [
     copy: "Light, Dark, Midnight and Graphite themes with four text sizes for comfortable reading.",
   },
   {
+    icon: BookOpen,
+    title: "Study workspace",
+    copy: "Course notebooks, private PDFs and notes that stay on your device, and a daily study streak.",
+  },
+  {
+    icon: Clapperboard,
+    title: "Feed, Reels and stories",
+    copy: "Post, share short videos and add stories, with an audience filter from everyone to your own campus.",
+  },
+  {
+    icon: MapPin,
+    title: "Campus map, coming soon",
+    copy: "Landmarks, study spots and campus services, designed with no location access required.",
+  },
+  {
     icon: Smartphone,
     title: "iOS, Android and web",
     copy: "One account everywhere. Start on your phone and carry on from a laptop browser.",
@@ -176,8 +236,8 @@ function Phone({ screen, priority }: { screen: Screen; priority?: boolean }) {
         <img
           src={screen.src}
           alt={screen.alt}
-          width={540}
-          height={1055}
+          width={720}
+          height={1471}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           draggable={false}
@@ -301,7 +361,10 @@ function Tour() {
                   className="uc-tab-head"
                 >
                   <span className="uc-tab-index">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="uc-tab-label">{s.label}</span>
+                  <span className="uc-tab-label">
+                    {s.label}
+                    {s.badge ? <span className="uc-badge">{s.badge}</span> : null}
+                  </span>
                   <span aria-hidden className="uc-tab-title">
                     {isActive ? "" : s.title.replace(/\.$/, "")}
                   </span>
@@ -357,7 +420,7 @@ export function Featured() {
           <SectionHeading
             eyebrow="Featured Project"
             title="UniConnect: one app for the whole campus."
-            description="A student platform for Ekiti campuses. Find coursemates, run department communities, chat on any network and buy from students who sell. I founded it, designed it and built it end to end."
+            description="A student platform for Ekiti campuses. Find coursemates, share Reels and stories, study with streaks, chat on any network and buy from students who sell. I founded it, designed it and built it end to end."
           />
           <Reveal delay={0.1}>
             <ul className="uc-platforms" aria-label="Available on">
