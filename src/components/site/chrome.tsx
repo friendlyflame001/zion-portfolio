@@ -6,11 +6,11 @@ import { Magnetic } from "./primitives";
 
 const NAV = [
   { label: "About", href: "#about" },
+  { label: "Journey", href: "#journey" },
   { label: "Skills", href: "#skills" },
   { label: "UniConnect", href: "#uniconnect" },
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
-  { label: "Journey", href: "#journey" },
   { label: "Writing", href: "#writing" },
   { label: "Contact", href: "#contact" },
 ];

@@ -2,7 +2,15 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useState } from "react";
 import { ArrowUpRight, Download, Github } from "lucide-react";
 const portraitAsset = { url: "/images/zion-portrait-september-2026.jpg" };
-import { Counter, GlassCard, Pill, Reveal, SectionHeading, useReveal } from "./primitives";
+import {
+  Counter,
+  GlassCard,
+  Pill,
+  Reveal,
+  SectionHeading,
+  usePointerTilt,
+  useReveal,
+} from "./primitives";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ Hero */
@@ -18,8 +26,14 @@ export function Hero() {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const portraitY = useTransform(scrollY, [0, 900], [0, reduce ? 0 : -48]);
+  const tilt = usePointerTilt(5);
   return (
-    <section id="top" className="hero-section">
+    <section
+      id="top"
+      className="hero-section"
+      onPointerMove={tilt.onPointerMove}
+      onPointerLeave={tilt.onPointerLeave}
+    >
       <div className="hero-layout">
         <div className="hero-copy">
           <p className="availability">
@@ -50,7 +64,15 @@ export function Hero() {
             See UniConnect <ArrowUpRight size={17} />
           </a>
         </div>
-        <motion.figure className="hero-portrait" style={{ y: portraitY }}>
+        <motion.figure
+          className="hero-portrait"
+          style={{
+            y: portraitY,
+            rotateX: tilt.rotateX,
+            rotateY: tilt.rotateY,
+            transformPerspective: 1200,
+          }}
+        >
           <img
             src={portraitAsset.url}
             alt="Portrait of Zion Oguntade, full stack developer and product designer"

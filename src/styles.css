@@ -239,7 +239,7 @@
 }
 .hero-portrait {
   position: relative;
-  isolation: isolate;
+  transform-style: preserve-3d;
   margin: 0;
   padding: 0;
 }
@@ -341,6 +341,7 @@ main > section {
   font-weight: 500;
 }
 #uniconnect,
+#journey,
 #contact {
   --background: #25383d;
   --foreground: #f5f2ec;
@@ -440,7 +441,6 @@ main > section {
     border-color 0.2s ease;
 }
 .hero-app-card:hover {
-  transform: translateY(-4px);
   border-color: var(--accent);
 }
 .hero-app-card img {
@@ -910,13 +910,6 @@ main > section {
   grid-column: 2;
   max-width: 360px;
 }
-#journey {
-  background: var(--surface);
-}
-#journey .surface-card {
-  border: 0;
-  background: var(--background);
-}
 #testimonials .section-heading {
   margin-left: 0;
   text-align: left;
@@ -1296,35 +1289,6 @@ body {
   padding-inline: 18px;
 }
 
-/* Journey */
-#journey .grid > div:first-child button {
-  padding-block: 18px;
-}
-#journey .font-display.text-xs {
-  font-size: 13px;
-}
-#journey .font-display.text-lg {
-  font-size: 1.5rem;
-}
-#journey .text-sm.opacity-70 {
-  font-size: 16px;
-}
-.timeline-card {
-  min-height: 420px;
-}
-.timeline-year {
-  position: absolute;
-  right: -10px;
-  bottom: -34px;
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(8rem, 16vw, 14rem);
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--accent);
-  opacity: 0.11;
-  pointer-events: none;
-}
-
 /* Testimonials */
 #testimonials .grid {
   column-gap: 56px;
@@ -1577,8 +1541,370 @@ body {
   .hero-app-card img {
     height: 108px;
   }
-  .timeline-card {
-    min-height: 340px;
+}
+
+/* =====================================================================
+   3D
+   Depth layers, the scroll-driven career flight and the phone coverflow.
+   ===================================================================== */
+
+/* Hero: frame sits behind the portrait, the UniConnect card floats in front. */
+.hero-portrait::before {
+  transform: translateZ(-46px);
+}
+.hero-app-card {
+  transform: translate3d(0, 0, 80px);
+  box-shadow: 0 30px 50px -22px #24343799;
+}
+@keyframes pop3d {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 80px) scale(0.92);
+  }
+}
+@keyframes float3d {
+  50% {
+    transform: translate3d(0, -8px, 80px);
+  }
+}
+.hero-app-card {
+  animation:
+    pop3d 0.9s var(--ease-out) 1.1s both,
+    float3d 6s ease-in-out 2.2s infinite;
+}
+.hero-portrait figcaption {
+  transform: translateZ(20px);
+}
+@keyframes frame-in3d {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 18px, -46px);
+  }
+}
+.hero-portrait::before {
+  animation: frame-in3d 1.1s var(--ease-out) 0.7s both;
+}
+
+/* Services tiles: preserve depth while tilting */
+.service-grid .surface-card {
+  transform-style: preserve-3d;
+}
+
+/* UniConnect: real coverflow */
+.uc-stage {
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+}
+.uc-rig {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.4s ease-out;
+}
+.uc-phone {
+  transform: translateX(calc(var(--off) * var(--step))) translateZ(var(--z, 0px))
+    rotateY(calc(var(--off) * -34deg)) scale(var(--s));
+}
+
+/* Career flight */
+.flight {
+  height: 520vh;
+  position: relative;
+  background: var(--background);
+  color: var(--foreground);
+}
+.flight-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 46%;
+  background:
+    radial-gradient(ellipse 60% 50% at 62% 48%, #e4b39524, transparent 70%), var(--background);
+}
+.flight-scene {
+  position: absolute;
+  inset: 0;
+  padding-top: 22vh;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.flight-scene > * {
+  grid-area: 1 / 1;
+}
+.flight-floor {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: -26%;
+  height: 70%;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(#e4b39530 1px, transparent 1px),
+    linear-gradient(90deg, #e4b39530 1px, transparent 1px);
+  background-size: 90px 90px;
+  mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+}
+.flight-six {
+  position: absolute;
+  left: 2%;
+  bottom: -8%;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(20rem, 52vw, 52rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #e4b39544;
+  user-select: none;
+  pointer-events: none;
+}
+.flight-ring {
+  width: min(900px, 94vw);
+  height: min(520px, 56vh);
+  border: 1px solid #e4b39540;
+  border-radius: 4px;
+  box-shadow: inset 0 0 80px #e4b3951a;
+}
+.flight-card {
+  width: min(560px, 86vw);
+  transform-style: preserve-3d;
+}
+.flight-card-inner {
+  position: relative;
+  padding: 40px 42px 34px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transform: translateX(calc(var(--par, 0) * var(--shift, 190px)))
+    rotateY(calc(var(--par, 0) * 9deg));
+  box-shadow:
+    0 50px 80px -40px #000b,
+    14px 14px 0 -1px #1c2d31,
+    14px 14px 0 0 var(--border);
+}
+.flight-num {
+  position: absolute;
+  top: 24px;
+  right: 34px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.9;
+}
+.flight-years {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.flight-card h3 {
+  margin-top: 16px;
+  max-width: 14ch;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.flight-org {
+  margin-top: 10px;
+  font-size: 1.05rem;
+  color: var(--foreground);
+}
+.flight-copy {
+  margin-top: 20px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.flight-foot {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.flight-head {
+  position: absolute;
+  top: clamp(88px, 12vh, 130px);
+  left: max(24px, calc((100vw - 80rem) / 2 + 24px));
+  z-index: 3;
+  pointer-events: none;
+}
+.flight-head h2 {
+  margin-top: 18px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.flight-head em {
+  color: var(--accent);
+}
+.flight-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  z-index: 3;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.flight-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 36px;
+  margin: 12px auto 0;
+  background: linear-gradient(var(--accent), transparent);
+  animation: hint 1.8s ease-in-out infinite;
+}
+@keyframes hint {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.flight-rail {
+  position: absolute;
+  right: max(20px, calc((100vw - 80rem) / 2 + 20px));
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(-50%);
+}
+.flight-rail li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+  transition: color 0.4s ease;
+}
+.flight-rail i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted-foreground);
+  border-radius: 50%;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s var(--ease-out);
+}
+.flight-rail .is-active {
+  color: var(--foreground);
+}
+.flight-rail .is-active i {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.5);
+}
+.flight-static {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .flight-card-inner {
+    --shift: 0px;
+  }
+  .flight-six {
+    font-size: clamp(16rem, 70vw, 30rem);
+  }
+  .flight-head {
+    top: 84px;
+  }
+  .flight-rail {
+    top: auto;
+    right: auto;
+    bottom: 92px;
+    left: 50%;
+    display: flex;
+    gap: 22px;
+    transform: translateX(-50%);
+  }
+  .flight-rail li {
+    flex-direction: column-reverse;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 639px) {
+  .flight-card-inner {
+    padding: 28px 24px 24px;
+  }
+  .flight-num {
+    font-size: 2.6rem;
+    top: 18px;
+    right: 22px;
+  }
+  .flight-ring {
+    height: 54vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight {
+    height: auto;
+  }
+  .flight-stage {
+    display: none;
+  }
+  .flight-static {
+    display: block;
+    padding: 6rem 1.5rem;
+  }
+  .flight-static h2 {
+    max-width: 80rem;
+    margin: 0 auto 3rem;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .flight-static em {
+    color: var(--accent);
+  }
+  .flight-static > div {
+    display: grid;
+    gap: 28px;
+    max-width: 80rem;
+    margin: 0 auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .flight-static .flight-card {
+    width: auto;
+  }
+  .flight-static .flight-card-inner {
+    transform: none;
+    height: 100%;
   }
 }
 
@@ -1922,17 +2248,6 @@ body {
 }
 
 /* ---- Timeline + UniConnect ---- */
-.timeline-dot-active {
-  position: relative;
-}
-.timeline-dot-active::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
 .uc-phone[data-active="true"] .uc-phone-frame {
   animation: float 7s ease-in-out infinite;
 }

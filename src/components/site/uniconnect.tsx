@@ -193,6 +193,7 @@ function Tour() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const rigRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { margin: "-15% 0px -15% 0px" });
   const reduce = useReducedMotion();
   const n = SCREENS.length;
@@ -223,44 +224,59 @@ function Tour() {
           role="group"
           aria-roledescription="carousel"
           aria-label="UniConnect app screens"
+          onPointerMove={(e) => {
+            if (reduce || e.pointerType !== "mouse" || !rigRef.current) return;
+            const r = e.currentTarget.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            rigRef.current.style.setProperty("--ty", `${px * 16}deg`);
+            rigRef.current.style.setProperty("--tx", `${-py * 8}deg`);
+          }}
+          onPointerLeave={() => {
+            rigRef.current?.style.setProperty("--ty", "0deg");
+            rigRef.current?.style.setProperty("--tx", "0deg");
+          }}
         >
           <span aria-hidden className="uc-stage-glow" />
-          {SCREENS.map((s, i) => {
-            const off = offsetOf(i);
-            const abs = Math.abs(off);
-            const isActive = off === 0;
-            return (
-              <div
-                key={s.id}
-                className="uc-phone"
-                data-active={isActive}
-                aria-hidden={abs > 1 ? true : undefined}
-                style={
-                  {
-                    "--off": Math.max(-1, Math.min(1, off)) * (abs > 1 ? 1 : 1),
-                    "--s": isActive ? 1 : abs === 1 ? 0.78 : 0.6,
-                    "--o": isActive ? 1 : abs === 1 ? 0.55 : 0,
-                    zIndex: isActive ? 30 : abs === 1 ? 20 : 10,
-                    pointerEvents: abs > 1 ? "none" : "auto",
-                  } as React.CSSProperties
-                }
-              >
-                {isActive ? (
-                  <Phone screen={s} priority={i === 0} />
-                ) : (
-                  <button
-                    type="button"
-                    className="uc-phone-button"
-                    tabIndex={abs > 1 ? -1 : 0}
-                    onClick={() => setActive(i)}
-                    aria-label={`Show the ${s.label} screen`}
-                  >
-                    <Phone screen={s} />
-                  </button>
-                )}
-              </div>
-            );
-          })}
+          <div className="uc-rig" ref={rigRef}>
+            {SCREENS.map((s, i) => {
+              const off = offsetOf(i);
+              const abs = Math.abs(off);
+              const isActive = off === 0;
+              return (
+                <div
+                  key={s.id}
+                  className="uc-phone"
+                  data-active={isActive}
+                  aria-hidden={abs > 1 ? true : undefined}
+                  style={
+                    {
+                      "--off": Math.max(-1, Math.min(1, off)) * (abs > 1 ? 1 : 1),
+                      "--s": isActive ? 1 : abs === 1 ? 0.8 : 0.6,
+                      "--z": isActive ? "0px" : abs === 1 ? "-150px" : "-280px",
+                      "--o": isActive ? 1 : abs === 1 ? 0.55 : 0,
+                      zIndex: isActive ? 30 : abs === 1 ? 20 : 10,
+                      pointerEvents: abs > 1 ? "none" : "auto",
+                    } as React.CSSProperties
+                  }
+                >
+                  {isActive ? (
+                    <Phone screen={s} priority={i === 0} />
+                  ) : (
+                    <button
+                      type="button"
+                      className="uc-phone-button"
+                      tabIndex={abs > 1 ? -1 : 0}
+                      onClick={() => setActive(i)}
+                      aria-label={`Show the ${s.label} screen`}
+                    >
+                      <Phone screen={s} />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
         <div className="mt-2 flex items-center justify-center gap-2" aria-hidden>
           {SCREENS.map((s, i) => (

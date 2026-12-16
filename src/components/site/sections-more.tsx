@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "motion/react";
 import {
   ArrowUpRight,
   Award,
@@ -18,7 +17,7 @@ import {
   Star,
   Users,
 } from "lucide-react";
-import { Counter, GlassCard, Magnetic, Pill, Reveal, SectionHeading } from "./primitives";
+import { Counter, GlassCard, Magnetic, Pill, Reveal, SectionHeading, Tilt } from "./primitives";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------- Services */
@@ -74,13 +73,15 @@ export function Services() {
         <div className="service-grid mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
-              <GlassCard className="h-full p-6">
-                <span className="grid size-11 place-items-center rounded-xl border border-border bg-secondary/60">
-                  <s.icon className="size-6 text-accent" />
-                </span>
-                <h3 className="mt-5 font-display text-base font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
-              </GlassCard>
+              <Tilt className="h-full" max={6}>
+                <GlassCard className="h-full p-6">
+                  <span className="grid size-11 place-items-center rounded-xl border border-border bg-secondary/60">
+                    <s.icon className="size-6 text-accent" />
+                  </span>
+                  <h3 className="mt-5 font-display text-base font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
+                </GlassCard>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -89,9 +90,9 @@ export function Services() {
   );
 }
 
-/* -------------------------------------------------------------- Timeline */
+/* ----------------------------------------------------------- Career data */
 
-const TIMELINE = [
+export const TIMELINE = [
   {
     year: "2024 — Present",
     role: "Founder & Product Engineer",
@@ -117,82 +118,6 @@ const TIMELINE = [
     copy: "Crafted brand identities, logo systems and campaign visuals for 40+ small businesses.",
   },
 ];
-
-export function Timeline() {
-  const [active, setActive] = useState(0);
-
-  return (
-    <section id="journey" className="section-pad relative px-6">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Experience" title="A six-year path from pixels to platforms." />
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative">
-            <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-border" />
-            <ul className="grid gap-2">
-              {TIMELINE.map((item, i) => (
-                <li key={item.year}>
-                  <button
-                    type="button"
-                    onClick={() => setActive(i)}
-                    aria-pressed={active === i}
-                    className={cn(
-                      "flex w-full items-start gap-4 rounded-xl py-3 pr-4 pl-0 text-left transition-colors",
-                      active === i
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "mt-1.5 size-[15px] shrink-0 rounded-full border-2 border-background",
-                        active === i ? "aurora timeline-dot-active" : "bg-muted",
-                      )}
-                    />
-                    <span>
-                      <span className="block font-display text-xs tracking-widest uppercase opacity-70">
-                        {item.year}
-                      </span>
-                      <span className="mt-1 block font-display text-lg font-semibold">
-                        {item.role}
-                      </span>
-                      <span className="text-sm opacity-70">{item.org}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <GlassCard
-              className="timeline-card relative h-full overflow-hidden p-8 sm:p-12"
-              hover={false}
-            >
-              <span aria-hidden className="timeline-year">
-                {TIMELINE[active]?.year.split(" ")[0]}
-              </span>
-              <p className="font-display text-sm tracking-widest text-accent uppercase">
-                {TIMELINE[active]?.org}
-              </p>
-              <h3 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
-                {TIMELINE[active]?.role}
-              </h3>
-              <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground">
-                {TIMELINE[active]?.copy}
-              </p>
-              <p className="mt-6 text-sm text-muted-foreground">{TIMELINE[active]?.year}</p>
-            </GlassCard>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------------------------------------------------- Testimonials */
 

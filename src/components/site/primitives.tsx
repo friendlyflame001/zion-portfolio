@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { animate, useInView, useReducedMotion } from "motion/react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -54,6 +61,55 @@ export function Reveal({
     <div ref={ref} className={className}>
       {children}
     </div>
+  );
+}
+
+/**
+ * Spring-smoothed 3D tilt that follows a mouse pointer over the element the
+ * handlers are attached to. Touch and reduced motion leave things flat.
+ */
+export function usePointerTilt(max = 8) {
+  const reduce = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(x, { stiffness: 140, damping: 16, mass: 0.7 });
+  const rotateY = useSpring(y, { stiffness: 140, damping: 16, mass: 0.7 });
+  return {
+    rotateX,
+    rotateY,
+    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+      if (reduce || e.pointerType !== "mouse") return;
+      const r = e.currentTarget.getBoundingClientRect();
+      y.set(((e.clientX - r.left) / r.width - 0.5) * max * 2);
+      x.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
+    },
+    onPointerLeave: () => {
+      x.set(0);
+      y.set(0);
+    },
+  };
+}
+
+/** Wraps a card so it tilts toward the cursor in 3D. */
+export function Tilt({
+  children,
+  className,
+  max = 7,
+}: {
+  children: ReactNode;
+  className?: string;
+  max?: number;
+}) {
+  const t = usePointerTilt(max);
+  return (
+    <motion.div
+      className={className}
+      onPointerMove={t.onPointerMove}
+      onPointerLeave={t.onPointerLeave}
+      style={{ rotateX: t.rotateX, rotateY: t.rotateY, transformPerspective: 900 }}
+    >
+      {children}
+    </motion.div>
   );
 }
 

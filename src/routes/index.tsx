@@ -3,6 +3,7 @@ import { BackToTop, Footer, Nav } from "@/components/site/chrome";
 import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
 import { Marquee } from "@/components/site/marquee";
+import { Flythrough } from "@/components/site/flythrough";
 import { About, Hero, Projects, Skills } from "@/components/site/sections-work";
 import { Featured } from "@/components/site/uniconnect";
 import {
@@ -12,7 +13,6 @@ import {
   Services,
   Stats,
   Testimonials,
-  Timeline,
 } from "@/components/site/sections-more";
 
 const title = "Zion Oguntade — Founder, Full Stack Developer & Product Designer";
@@ -73,11 +73,11 @@ function Index() {
         <Hero />
         <Marquee />
         <About />
+        <Flythrough />
         <Skills />
         <Featured />
         <Projects />
         <Services />
-        <Timeline />
         <Testimonials />
         <Certifications />
         <Stats />
