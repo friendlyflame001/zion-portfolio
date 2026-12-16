@@ -119,7 +119,7 @@ const FACTS = [
 export function About() {
   return (
     <section id="about" className="section-pad relative px-6">
-      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <SectionHeading
           eyebrow="About"
           title="Design-obsessed engineer building products people actually keep using."
@@ -206,7 +206,7 @@ const SKILLS = [
 export function Skills() {
   return (
     <section id="skills" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Capabilities"
           title="A full stack toolkit, sharpened on real products."
@@ -330,13 +330,19 @@ function ProjectCard({ project: p, index: i }: { project: Project; index: number
           className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
-        <span className="absolute top-3 left-3 rounded-full glass px-3 py-1 text-xs">
+        <span className="absolute top-4 left-4 rounded-full glass px-3.5 py-1.5 text-[13px]">
           {p.category}
+        </span>
+        <span aria-hidden className="project-index">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <span aria-hidden className="project-open">
+          <ArrowUpRight className="size-6" />
         </span>
       </div>
       <div ref={bodyRef} className="p-6">
         <h3 className="font-display text-lg font-semibold">{p.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{p.description}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {p.tech.map((t) => (
             <Pill key={t}>{t}</Pill>
@@ -367,7 +373,7 @@ export function Projects() {
 
   return (
     <section id="work" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading eyebrow="Selected Work" title="Products, systems and identities." />
           <Reveal delay={0.1}>
@@ -383,7 +389,7 @@ export function Projects() {
                   aria-pressed={filter === f}
                   onClick={() => setFilter(f)}
                   className={cn(
-                    "relative rounded-lg px-4 py-2 text-sm transition-colors",
+                    "relative rounded-lg px-5 py-2.5 text-[15px] transition-colors",
                     filter === f
                       ? "text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground",

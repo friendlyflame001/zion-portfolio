@@ -336,7 +336,7 @@ const LINK_BASE =
 export function Featured() {
   return (
     <section id="uniconnect" className="section-pad relative px-6">
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading
             eyebrow="Featured Project"

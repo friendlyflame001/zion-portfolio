@@ -112,7 +112,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal
-      className={cn("section-heading max-w-2xl", align === "center" && "mx-auto text-center")}
+      className={cn("section-heading max-w-3xl", align === "center" && "mx-auto text-center")}
     >
       <span className="section-eyebrow">{eyebrow}</span>
       <h2 className="mt-5 text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl">
@@ -152,7 +152,7 @@ export function GlassCard({
 
 export function Pill({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs text-muted-foreground">
+    <span className="rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 text-[13px] text-muted-foreground">
       {children}
     </span>
   );

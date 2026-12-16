@@ -94,7 +94,7 @@
   border-top: 1px solid var(--border);
 }
 @utility section-pad {
-  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  padding-block: clamp(5.5rem, 10vw, 9.5rem);
 }
 @utility card-hover {
   transition:
@@ -988,6 +988,601 @@ footer {
 }
 
 /* =====================================================================
+   Upscale
+   Same palette and typefaces, larger scale: wider container, bigger type,
+   roomier sections and richer card layouts.
+   ===================================================================== */
+@media (min-width: 1024px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+@media (min-width: 1536px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Header */
+.site-nav > a {
+  font-size: 1.3rem;
+}
+.site-nav ul a {
+  font-size: 15px;
+}
+
+/* Hero */
+.hero-section {
+  padding: 140px 1.5rem 90px;
+}
+.hero-layout,
+.hero-proof {
+  max-width: 80rem;
+}
+.hero-layout {
+  grid-template-columns: 1.12fr 1fr;
+  gap: 90px;
+}
+.availability {
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+.hero-greeting {
+  font-size: 1.7rem;
+  margin-bottom: 18px;
+}
+.hero-copy h1 {
+  font-size: clamp(4.6rem, 7.6vw, 7.8rem);
+}
+.hero-roles {
+  max-width: 520px;
+  margin-top: 28px;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+}
+.hero-description {
+  max-width: 520px;
+  margin-top: 22px;
+  font-size: 1.3rem;
+  line-height: 1.65;
+}
+.hero-actions {
+  margin-top: 32px;
+  gap: 28px;
+}
+.primary-link {
+  padding: 20px 30px;
+  gap: 32px;
+  font-size: 15px;
+}
+.resume-link,
+.hero-feature-link {
+  font-size: 14.5px;
+}
+.hero-feature-link {
+  margin-top: 24px;
+}
+.hero-portrait figcaption {
+  padding-top: 20px;
+  font-size: 13px;
+}
+.hero-portrait figcaption strong {
+  font-size: 15px;
+}
+.hero-app-card {
+  width: 148px;
+  left: -64px;
+  bottom: 90px;
+}
+.hero-app-card img {
+  height: 170px;
+}
+.hero-app-card span {
+  font-size: 14px;
+}
+.hero-app-card small {
+  font-size: 10.5px;
+}
+.hero-proof {
+  margin-top: 90px;
+}
+.hero-proof > div {
+  padding: 34px 24px 0 0;
+}
+.proof-list dd {
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+}
+.proof-list dt {
+  font-size: 15px;
+}
+
+/* Section headings */
+.section-heading h2 {
+  font-size: clamp(2.7rem, 5.2vw, 4.8rem);
+  line-height: 1.04;
+}
+.section-eyebrow {
+  font-size: 12px;
+  gap: 14px;
+}
+.section-eyebrow::before {
+  width: 36px;
+}
+.section-heading > p {
+  max-width: 640px;
+  margin-top: 26px;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+/* Marquee */
+.marquee-row li {
+  padding-block: 30px;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+}
+.marquee-row i {
+  width: 9px;
+  height: 9px;
+}
+
+/* About */
+#about .text-lg {
+  font-size: 1.28rem;
+  line-height: 1.8;
+}
+.about-facts {
+  margin-top: 44px;
+}
+.about-facts > div {
+  padding: 20px 0;
+}
+.about-facts dt {
+  font-size: 11.5px;
+}
+.about-facts dd {
+  font-size: 1.1rem;
+}
+#about .glass .text-sm {
+  font-size: 16px;
+}
+
+/* Capabilities */
+.capability-grid {
+  gap: 10px 56px;
+}
+.capability-grid .surface-card {
+  padding: 34px 0 44px;
+}
+.capability-grid .surface-card h3 {
+  font-size: 1.7rem;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+.capability-grid .surface-card h3 + span {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+.capability-grid .surface-card .mt-5 {
+  margin-top: 26px;
+  gap: 10px;
+}
+
+/* Services: bordered tiles that invert to slate on hover */
+.service-grid {
+  counter-reset: service;
+}
+#services .section-heading {
+  max-width: 820px;
+}
+.service-grid .surface-card {
+  counter-increment: service;
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 34px 30px 36px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition:
+    background 0.4s var(--ease-out, ease),
+    color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.5s var(--ease-out, ease);
+}
+.service-grid .surface-card::after {
+  content: counter(service, decimal-leading-zero);
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--muted-foreground);
+  transition: color 0.4s ease;
+}
+.service-grid .surface-card > span {
+  grid-row: auto;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--secondary);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+.service-grid h3 {
+  margin-top: auto !important;
+  padding-top: 56px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.service-grid p {
+  max-width: none;
+  margin-top: 14px !important;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.service-grid .surface-card:hover {
+  --foreground: #f5f2ec;
+  --muted-foreground: #c1cbc7;
+  --accent: #e4b395;
+  background: #25383d;
+  border-color: #25383d;
+  color: #f5f2ec;
+  transform: translateY(-6px);
+}
+.service-grid .surface-card:hover > span {
+  background: #34494d;
+  border-color: #526165;
+}
+
+/* Selected work */
+#work .project-grid {
+  gap: 72px 56px;
+}
+#work .project-grid h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 400;
+}
+#work .project-grid > article > div:last-child {
+  padding: 26px 0 38px;
+}
+#work .project-media {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+.project-index {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 2;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.5rem;
+  color: #fff;
+  text-shadow: 0 1px 12px #0008;
+}
+.project-open {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--primary-foreground);
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s var(--ease-out, ease);
+}
+.group:hover .project-open {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+#work [role="group"] button {
+  padding-inline: 18px;
+}
+
+/* Journey */
+#journey .grid > div:first-child button {
+  padding-block: 18px;
+}
+#journey .font-display.text-xs {
+  font-size: 13px;
+}
+#journey .font-display.text-lg {
+  font-size: 1.5rem;
+}
+#journey .text-sm.opacity-70 {
+  font-size: 16px;
+}
+.timeline-card {
+  min-height: 420px;
+}
+.timeline-year {
+  position: absolute;
+  right: -10px;
+  bottom: -34px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(8rem, 16vw, 14rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+/* Testimonials */
+#testimonials .grid {
+  column-gap: 56px;
+}
+#testimonials .surface-card {
+  padding: 40px 0 36px;
+}
+#testimonials .surface-card > p {
+  font-size: 1.85rem;
+  line-height: 1.3;
+}
+#testimonials .surface-card .size-3\.5 {
+  width: 18px;
+  height: 18px;
+}
+#testimonials .font-display.text-sm {
+  font-size: 1.05rem;
+}
+#testimonials .text-sm {
+  font-size: 15px;
+}
+
+/* Certifications */
+#certifications {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+#certifications .surface-card {
+  padding-block: 40px;
+}
+#certifications .surface-card > span:first-child {
+  width: 60px;
+  height: 60px;
+}
+#certifications .text-sm.text-muted-foreground {
+  font-size: 15px;
+}
+
+/* Numbers */
+#numbers > div > div {
+  padding-block: 72px;
+}
+#numbers .text-gradient {
+  font-size: clamp(3.4rem, 6.4vw, 6rem);
+  line-height: 1;
+}
+#numbers .text-sm {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+/* Writing */
+#writing .grid {
+  column-gap: 56px;
+}
+#writing .surface-card {
+  padding: 38px 0 34px;
+}
+#writing .surface-card h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+#writing .surface-card p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+#writing .surface-card .text-sm {
+  font-size: 15px;
+}
+
+/* Contact */
+#contact .section-heading h2 {
+  font-size: clamp(2.8rem, 5vw, 4.7rem);
+}
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding-bottom: 6px;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  border-bottom: 1px solid var(--border);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.contact-email:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#contact label {
+  font-size: 15px;
+}
+#contact input,
+#contact textarea {
+  padding: 18px 20px !important;
+  font-size: 17px !important;
+}
+#contact input:focus,
+#contact textarea:focus {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* Footer */
+.site-footer {
+  overflow: hidden;
+  background: #25383d;
+  --foreground: #f5f2ec;
+  --muted-foreground: #c1cbc7;
+  --border: #526165;
+  --accent: #e4b395;
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
+}
+.footer-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.footer-icon:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #25383d;
+}
+.footer-wordmark {
+  margin: 0;
+  padding: 10px 0 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(4rem, 15.5vw, 17rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  color: #34494d;
+  user-select: none;
+  transform: translateY(14%);
+}
+.footer-wordmark em {
+  color: #3d565a;
+}
+
+/* UniConnect */
+.uc-stage {
+  --pw: clamp(210px, 25vw, 300px);
+}
+.uc-tab-head {
+  padding-block: 22px;
+}
+.uc-tab-label {
+  font-size: 1.5rem;
+}
+.uc-tab-title {
+  font-size: 14.5px;
+}
+.uc-tab-inner h3 {
+  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+}
+.uc-tab-inner p {
+  font-size: 1.08rem;
+}
+.uc-tab-inner ul {
+  font-size: 1rem;
+}
+.uc-platforms li {
+  padding: 11px 18px;
+  font-size: 12px;
+}
+.uc-feature-icon {
+  width: 52px;
+  height: 52px;
+}
+.uc-feature h4 {
+  font-size: 1.4rem;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+.uc-feature p {
+  font-size: 1.02rem;
+  max-width: 380px;
+}
+#uniconnect .uc-feature {
+  padding: 34px 0 40px;
+}
+.uc-campus-name {
+  font-size: 16px;
+}
+.uc-campus-code {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+@media (max-width: 1023px) {
+  .hero-section {
+    padding-top: 130px;
+  }
+  .hero-app-card {
+    left: -24px;
+    width: 120px;
+  }
+  .hero-app-card img {
+    height: 130px;
+  }
+  .service-grid .surface-card {
+    min-height: 280px;
+  }
+}
+@media (max-width: 639px) {
+  .hero-section {
+    padding: 112px 22px 50px;
+  }
+  .hero-description {
+    font-size: 1.12rem;
+  }
+  .primary-link {
+    padding: 18px 24px;
+  }
+  .service-grid .surface-card {
+    min-height: 240px;
+    padding: 28px 24px;
+  }
+  .service-grid h3 {
+    padding-top: 36px;
+  }
+  #testimonials .surface-card > p {
+    font-size: 1.5rem;
+  }
+  #work .project-grid {
+    gap: 48px;
+  }
+  #work .project-grid h3 {
+    font-size: 1.8rem;
+  }
+  #numbers > div > div {
+    padding-block: 48px;
+  }
+  .hero-app-card {
+    width: 104px;
+    left: 8px;
+    bottom: 76px;
+  }
+  .hero-app-card img {
+    height: 108px;
+  }
+  .timeline-card {
+    min-height: 340px;
+  }
+}
+
+/* =====================================================================
    Motion
    Everything here is decorative: the page is fully readable without it, and
    the reduced-motion block at the bottom of this file switches it all off.
@@ -1363,7 +1958,7 @@ footer {
     grid-template-columns: 1.12fr 1fr;
   }
   .hero-copy h1 {
-    font-size: clamp(3.7rem, 8vw, 5.4rem);
+    font-size: clamp(4rem, 8.6vw, 6rem);
   }
   .hero-roles {
     font-size: 10px;

@@ -65,18 +65,18 @@ const SERVICES = [
 export function Services() {
   return (
     <section id="services" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Services"
           title="One partner, from first sketch to production deploy."
           align="center"
         />
-        <div className="service-grid mt-14 grid gap-x-10 sm:grid-cols-2">
+        <div className="service-grid mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
               <GlassCard className="h-full p-6">
                 <span className="grid size-11 place-items-center rounded-xl border border-border bg-secondary/60">
-                  <s.icon className="size-5 text-accent" />
+                  <s.icon className="size-6 text-accent" />
                 </span>
                 <h3 className="mt-5 font-display text-base font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
@@ -123,7 +123,7 @@ export function Timeline() {
 
   return (
     <section id="journey" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Experience" title="A six-year path from pixels to platforms." />
         <div className="mt-14 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative">
@@ -169,12 +169,20 @@ export function Timeline() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            <GlassCard className="h-full p-8" hover={false}>
+            <GlassCard
+              className="timeline-card relative h-full overflow-hidden p-8 sm:p-12"
+              hover={false}
+            >
+              <span aria-hidden className="timeline-year">
+                {TIMELINE[active]?.year.split(" ")[0]}
+              </span>
               <p className="font-display text-sm tracking-widest text-accent uppercase">
                 {TIMELINE[active]?.org}
               </p>
-              <h3 className="mt-3 font-display text-2xl font-semibold">{TIMELINE[active]?.role}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              <h3 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
+                {TIMELINE[active]?.role}
+              </h3>
+              <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground">
                 {TIMELINE[active]?.copy}
               </p>
               <p className="mt-6 text-sm text-muted-foreground">{TIMELINE[active]?.year}</p>
@@ -212,13 +220,13 @@ const TESTIMONIALS = [
 export function Testimonials() {
   return (
     <section id="testimonials" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Testimonials" title="What collaborators say." align="center" />
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.08}>
               <GlassCard className="flex h-full flex-col p-8">
-                <Quote className="size-6 text-primary" />
+                <Quote className="size-10 text-primary" />
                 <p className="mt-5 flex-1 text-lg leading-relaxed text-balance">"{t.quote}"</p>
                 <div className="mt-6 flex items-center gap-1 text-gold">
                   {Array.from({ length: 5 }).map((_, s) => (
@@ -250,7 +258,7 @@ const CERTS = [
 export function Certifications() {
   return (
     <section id="certifications" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Certifications" title="Credentials, verified." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CERTS.map((c, i) => (
@@ -264,7 +272,7 @@ export function Certifications() {
                   <Award className="relative size-5 text-gold" />
                 </span>
                 <span>
-                  <span className="block font-display text-sm font-semibold">{c.name}</span>
+                  <span className="block font-display text-base font-semibold">{c.name}</span>
                   <span className="text-sm text-muted-foreground">{c.year}</span>
                 </span>
               </GlassCard>
@@ -289,7 +297,7 @@ const STATS = [
 export function Stats() {
   return (
     <section id="numbers" className="relative px-6 py-20">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <div className="glass grid gap-8 rounded-3xl px-8 py-12 sm:grid-cols-2 lg:grid-cols-5">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06} className="text-center">
@@ -334,7 +342,7 @@ const POSTS = [
 export function Blog() {
   return (
     <section id="writing" className="section-pad relative px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Writing" title="Notes on craft, performance and building alone." />
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {POSTS.map((p, i) => (
@@ -381,7 +389,7 @@ export function Contact() {
         aria-hidden
         className="pointer-events-none absolute bottom-0 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-primary/20 floating-orb"
       />
-      <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <SectionHeading
             eyebrow="Contact"
@@ -389,8 +397,11 @@ export function Contact() {
             description="Tell me about the product, the deadline and the ambition. I reply within 24 hours."
           />
           <Reveal delay={0.12}>
-            <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="size-4 text-accent" /> Nigeria — working worldwide
+            <a href="mailto:hello@zionoguntade.com" className="contact-email">
+              hello@zionoguntade.com <ArrowUpRight className="size-6" />
+            </a>
+            <div className="mt-6 flex items-center gap-2 text-base text-muted-foreground">
+              <MapPin className="size-4 text-accent" /> Nigeria, working worldwide
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               {SOCIALS.map((s) => (
@@ -398,9 +409,9 @@ export function Contact() {
                   <a
                     href={s.href}
                     aria-label={s.label}
-                    className="glass grid size-12 place-items-center rounded-xl transition-colors hover:text-accent"
+                    className="glass grid size-14 place-items-center rounded-xl transition-colors hover:text-accent"
                   >
-                    <s.icon className="size-5" />
+                    <s.icon className="size-6" />
                   </a>
                 </Magnetic>
               ))}
@@ -461,7 +472,7 @@ export function Contact() {
               <Magnetic strength={0.2}>
                 <button
                   type="submit"
-                  className="w-full rounded-xl aurora px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-elevate)] transition-transform hover:scale-[1.01]"
+                  className="w-full rounded-xl aurora px-6 py-4 text-base font-medium text-primary-foreground shadow-[var(--shadow-elevate)] transition-colors hover:bg-foreground hover:text-background"
                 >
                   {sent ? "Message sent — thank you" : "Send message"}
                 </button>

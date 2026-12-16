@@ -51,7 +51,7 @@ export function Nav() {
       <nav
         aria-label="Primary"
         className={cn(
-          "site-nav mx-auto flex max-w-6xl items-center justify-between py-5 transition-colors",
+          "site-nav mx-auto flex max-w-7xl items-center justify-between py-5 transition-colors",
           scrolled ? "nav-scrolled" : "",
         )}
       >
@@ -81,7 +81,7 @@ export function Nav() {
           <Magnetic className="hidden sm:inline-block">
             <a
               href="#contact"
-              className="rounded-xl aurora px-4 py-2 text-sm font-medium text-primary-foreground shadow-[var(--shadow-elevate)] transition-transform hover:scale-[1.03]"
+              className="rounded-xl aurora px-5 py-2.5 text-[15px] font-medium text-primary-foreground shadow-[var(--shadow-elevate)] transition-colors hover:bg-foreground"
             >
               Let's talk
             </a>
@@ -119,7 +119,7 @@ export function Nav() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
             id="mobile-navigation"
-            className="mobile-navigation glass mx-auto mb-3 max-w-6xl p-3 lg:hidden"
+            className="mobile-navigation glass mx-auto mb-3 max-w-7xl p-3 lg:hidden"
           >
             <ul className="grid gap-1">
               {NAV.map((item) => (
@@ -170,49 +170,56 @@ export function BackToTop() {
 
 export function Footer() {
   return (
-    <footer className="hairline-top px-6 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Zion Oguntade — Designed & built in Nigeria.
-        </p>
-        <nav aria-label="Footer" className="flex items-center gap-5 text-sm text-muted-foreground">
-          <a href="#uniconnect" className="transition-colors hover:text-foreground">
-            UniConnect
-          </a>
-          <a href="#work" className="transition-colors hover:text-foreground">
-            Work
-          </a>
-          <a href="#services" className="transition-colors hover:text-foreground">
-            Services
-          </a>
-          <a href="#contact" className="transition-colors hover:text-foreground">
-            Contact
-          </a>
-        </nav>
-        <div className="flex items-center gap-3">
-          <a
-            href="https://github.com/friendlyflame001"
-            aria-label="GitHub"
-            className="grid size-10 place-items-center rounded-xl border border-border transition-colors hover:text-accent"
+    <footer className="site-footer">
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-6">
+        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+          <p className="text-[15px] text-muted-foreground">
+            © {new Date().getFullYear()} Zion Oguntade. Designed & built in Nigeria.
+          </p>
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px] text-muted-foreground"
           >
-            <Github className="size-4" />
-          </a>
-          <a
-            href="http://www.linkedin.com/in/stephenoguntadeayziora"
-            aria-label="LinkedIn"
-            className="grid size-10 place-items-center rounded-xl border border-border transition-colors hover:text-accent"
-          >
-            <Linkedin className="size-4" />
-          </a>
-          <a
-            href="mailto:hello@zionoguntade.com"
-            aria-label="Email"
-            className="grid size-10 place-items-center rounded-xl border border-border transition-colors hover:text-accent"
-          >
-            <Mail className="size-4" />
-          </a>
+            <a href="#about" className="transition-colors hover:text-foreground">
+              About
+            </a>
+            <a href="#uniconnect" className="transition-colors hover:text-foreground">
+              UniConnect
+            </a>
+            <a href="#work" className="transition-colors hover:text-foreground">
+              Work
+            </a>
+            <a href="#services" className="transition-colors hover:text-foreground">
+              Services
+            </a>
+            <a href="#contact" className="transition-colors hover:text-foreground">
+              Contact
+            </a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/friendlyflame001"
+              aria-label="GitHub"
+              className="footer-icon"
+            >
+              <Github className="size-[18px]" />
+            </a>
+            <a
+              href="http://www.linkedin.com/in/stephenoguntadeayziora"
+              aria-label="LinkedIn"
+              className="footer-icon"
+            >
+              <Linkedin className="size-[18px]" />
+            </a>
+            <a href="mailto:hello@zionoguntade.com" aria-label="Email" className="footer-icon">
+              <Mail className="size-[18px]" />
+            </a>
+          </div>
         </div>
       </div>
+      <p aria-hidden className="footer-wordmark">
+        Zion <em>Oguntade</em>
+      </p>
     </footer>
   );
 }
