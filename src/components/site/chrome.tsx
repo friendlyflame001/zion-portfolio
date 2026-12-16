@@ -7,6 +7,7 @@ import { Magnetic } from "./primitives";
 const NAV = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "UniConnect", href: "#uniconnect" },
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Journey", href: "#journey" },
@@ -17,12 +18,32 @@ const NAV = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [current, setCurrent] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const targets = NAV.map((n) => document.querySelector(n.href)).filter(
+      (el): el is Element => el !== null,
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setCurrent(`#${e.target.id}`);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -44,7 +65,11 @@ export function Nav() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                aria-current={current === item.href ? "true" : undefined}
+                className={cn(
+                  "nav-link rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground",
+                  current === item.href && "nav-link-active",
+                )}
               >
                 {item.label}
               </a>
@@ -76,6 +101,7 @@ export function Nav() {
           </button>
         </div>
       </nav>
+      <span aria-hidden className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
 
       <AnimatePresence>
         {open ? (
@@ -150,6 +176,9 @@ export function Footer() {
           © {new Date().getFullYear()} Zion Oguntade — Designed & built in Nigeria.
         </p>
         <nav aria-label="Footer" className="flex items-center gap-5 text-sm text-muted-foreground">
+          <a href="#uniconnect" className="transition-colors hover:text-foreground">
+            UniConnect
+          </a>
           <a href="#work" className="transition-colors hover:text-foreground">
             Work
           </a>

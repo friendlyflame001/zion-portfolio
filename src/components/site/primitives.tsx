@@ -1,4 +1,5 @@
-import { type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { animate, useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /** Content is visible on first paint, including without JavaScript. */
@@ -26,10 +27,30 @@ export function Magnetic({
   return <span className={cn("inline-block", className)}>{children}</span>;
 }
 
+/** Counts up once when scrolled into view. Server and first paint show the final value. */
 export function Counter({ to, suffix = "" }: { to: number; suffix?: string; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const reduce = useReducedMotion();
+  const [value, setValue] = useState(to);
+
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const controls = animate(0, to, {
+      duration: 1.4,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setValue(Math.round(v)),
+      onComplete: () => setValue(to),
+    });
+    return () => {
+      controls.stop();
+      setValue(to);
+    };
+  }, [inView, reduce, to]);
+
   return (
-    <span>
-      {to.toLocaleString("en-US")}
+    <span ref={ref}>
+      {value.toLocaleString("en-US")}
       {suffix}
     </span>
   );

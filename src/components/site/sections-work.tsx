@@ -2,14 +2,17 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { ArrowUpRight, Download, Github } from "lucide-react";
 const portraitAsset = { url: "/images/zion-portrait-september-2026.jpg" };
-const ucFeed = { url: "/images/uc-feed.jpeg" };
-const ucDiscover = { url: "/images/uc-discover.jpeg" };
-const ucChat = { url: "/images/uc-chat.jpeg" };
-const ucProfile = { url: "/images/uc-profile.jpeg" };
-import { GlassCard, Magnetic, Pill, Reveal, SectionHeading } from "./primitives";
+import { Counter, GlassCard, Pill, Reveal, SectionHeading } from "./primitives";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ Hero */
+
+const HERO_PROOF = [
+  { value: 2000, suffix: "+", label: "Student accounts on UniConnect" },
+  { value: 4, suffix: "", label: "Campuses served" },
+  { value: 6, suffix: " yrs", label: "Designing and shipping" },
+  { value: 3, suffix: "", label: "Platforms: iOS, Android, web" },
+];
 
 export function Hero() {
   return (
@@ -52,6 +55,23 @@ export function Hero() {
             height={1280}
             fetchPriority="high"
           />
+          <a
+            href="#uniconnect"
+            className="hero-app-card"
+            aria-label="See UniConnect, the app Zion is building"
+          >
+            <img
+              src="/images/uniconnect/feed.jpeg"
+              alt=""
+              width={540}
+              height={1055}
+              loading="lazy"
+            />
+            <span>
+              <small>Now building</small>
+              UniConnect
+            </span>
+          </a>
           <figcaption>
             <div>
               <strong>Zion Oguntade</strong>
@@ -61,6 +81,16 @@ export function Hero() {
           </figcaption>
         </figure>
       </div>
+      <dl className="hero-proof proof-list">
+        {HERO_PROOF.map((p) => (
+          <div key={p.label}>
+            <dt>{p.label}</dt>
+            <dd>
+              <Counter to={p.value} suffix={p.suffix} />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -74,6 +104,13 @@ const ROLES = [
   "Graphic Designer",
   "Branding Specialist",
   "Product Designer",
+];
+
+const FACTS = [
+  ["Based in", "Nigeria, working worldwide"],
+  ["Building", "UniConnect, the student app for Ekiti campuses"],
+  ["Open to", "Freelance projects and founding roles"],
+  ["Focus", "Product engineering and interface design"],
 ];
 
 export function About() {
@@ -101,6 +138,14 @@ export function About() {
               and treat accessibility and performance as part of the design, not an afterthought.
             </p>
           </Reveal>
+          <dl className="about-facts">
+            {FACTS.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {ROLES.map((role, i) => (
               <Reveal key={role} delay={0.05 * i}>
@@ -191,141 +236,6 @@ export function Skills() {
               >
                 Start a conversation <ArrowUpRight className="size-4" />
               </a>
-            </GlassCard>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------- Featured project */
-
-const UNI_STACK = [
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js",
-  "PostgreSQL",
-  "Supabase",
-  "Cloudinary",
-  "Render",
-];
-
-const UNI_SHOTS = [
-  { src: ucFeed.url, label: "Feed", caption: "Stories, trending tags & campus feed" },
-  { src: ucDiscover.url, label: "Discover", caption: "Find students by school, level & dept" },
-  { src: ucChat.url, label: "Chat", caption: "Inbox, requests & communities" },
-  { src: ucProfile.url, label: "Profile", caption: "Verified academic identity" },
-];
-
-function PhoneMockup({ src, label, caption }: { src: string; label: string; caption: string }) {
-  return (
-    <div className="group relative">
-      <div className="glass relative rounded-[2rem] p-[6px] transition-transform duration-500 group-hover:-translate-y-2">
-        <div className="relative overflow-hidden rounded-[1.7rem] border border-border/60 bg-background">
-          <img
-            src={src}
-            alt={`UniConnect ${label} screen`}
-            loading="lazy"
-            width={540}
-            height={1055}
-            className="w-full object-cover"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[1.7rem] ring-1 ring-inset ring-foreground/10"
-          />
-        </div>
-      </div>
-      <div className="mt-4 text-center">
-        <p className="font-display text-sm font-semibold">{label}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{caption}</p>
-      </div>
-    </div>
-  );
-}
-
-export function Featured() {
-  return (
-    <section id="uniconnect" className="section-pad relative px-6">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/3 left-1/2 size-[560px] -translate-x-1/2 rounded-full bg-violet/20 floating-orb"
-      />
-      <div className="relative mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Featured Project"
-          title="UniConnect; the campus network students actually open every day."
-          description="A university social platform connecting students through communities, messaging, announcements, networking and collaboration."
-        />
-
-        <Reveal delay={0.12}>
-          <div className="relative mt-14">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-8 top-10 bottom-10 rounded-[3rem] aurora opacity-20 blur-3xl"
-            />
-            <div className="relative grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-4">
-              {UNI_SHOTS.map((shot) => (
-                <PhoneMockup key={shot.label} {...shot} />
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <Reveal delay={0.1}>
-            <div className="flex flex-wrap gap-2">
-              {UNI_STACK.map((t) => (
-                <Pill key={t}>{t}</Pill>
-              ))}
-            </div>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              UniConnect gives every faculty, club and study group its own space with realtime
-              messaging, verified announcements, an events feed and a networking layer that matches
-              students by course, skill and interest. Built for slow campus networks, it ships under
-              100kb of critical JS and works offline-first for the feed.
-            </p>
-            <ul className="mt-6 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-              {[
-                "2,000+ student accounts",
-                "Realtime messaging & presence",
-                "Role-based moderation tooling",
-                "99.9% uptime since launch",
-              ].map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-accent" /> {f}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <GlassCard className="p-6" hover={false}>
-              <p className="font-display text-sm tracking-widest text-muted-foreground uppercase">
-                Explore
-              </p>
-              <div className="mt-5 grid gap-3">
-                <a
-                  href="https://uniconnectng.com.ng"
-                  className="inline-flex items-center justify-between rounded-xl aurora px-5 py-3 text-sm font-medium text-primary-foreground"
-                >
-                  Live Demo <ArrowUpRight className="size-4" />
-                </a>
-                <a
-                  href="https://github.com/friendlyflame001/zion-portfolio"
-                  className="inline-flex items-center justify-between rounded-xl border border-border px-5 py-3 text-sm transition-colors hover:text-accent"
-                >
-                  GitHub <Github className="size-4" />
-                </a>
-                <a
-                  href="#writing"
-                  className="inline-flex items-center justify-between rounded-xl border border-border px-5 py-3 text-sm transition-colors hover:text-accent"
-                >
-                  Case Study <ArrowUpRight className="size-4" />
-                </a>
-              </div>
             </GlassCard>
           </Reveal>
         </div>

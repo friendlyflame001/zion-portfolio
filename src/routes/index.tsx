@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BackToTop, Footer, Nav } from "@/components/site/chrome";
 import { MotionConfig } from "motion/react";
-import { About, Featured, Hero, Projects, Skills } from "@/components/site/sections-work";
+import { About, Hero, Projects, Skills } from "@/components/site/sections-work";
+import { Featured } from "@/components/site/uniconnect";
 import {
   Blog,
   Certifications,

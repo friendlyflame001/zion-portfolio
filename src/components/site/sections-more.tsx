@@ -96,7 +96,7 @@ const TIMELINE = [
     year: "2024 — Present",
     role: "Founder & Product Engineer",
     org: "UniConnect",
-    copy: "Leading product, design and engineering for a campus social network to serve 40,000+ students.",
+    copy: "Leading product, design and engineering for a student network now live across four Ekiti campuses, with 2,000+ student accounts.",
   },
   {
     year: "2023 — 2024",
