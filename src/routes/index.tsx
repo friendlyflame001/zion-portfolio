@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BackToTop, Footer, Nav } from "@/components/site/chrome";
+import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
+import { Marquee } from "@/components/site/marquee";
 import { About, Hero, Projects, Skills } from "@/components/site/sections-work";
 import { Featured } from "@/components/site/uniconnect";
 import {
@@ -47,6 +49,20 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  // Cursor-following glow on cards: one delegated listener sets --mx/--my on the hovered card.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>(".surface-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
@@ -55,6 +71,7 @@ function Index() {
       <Nav />
       <main id="main">
         <Hero />
+        <Marquee />
         <About />
         <Skills />
         <Featured />

@@ -145,7 +145,7 @@ export function Timeline() {
                     <span
                       className={cn(
                         "mt-1.5 size-[15px] shrink-0 rounded-full border-2 border-background",
-                        active === i ? "aurora" : "bg-muted",
+                        active === i ? "aurora timeline-dot-active" : "bg-muted",
                       )}
                     />
                     <span>

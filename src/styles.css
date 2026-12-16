@@ -987,6 +987,370 @@ footer {
   color: var(--foreground);
 }
 
+/* =====================================================================
+   Motion
+   Everything here is decorative: the page is fully readable without it, and
+   the reduced-motion block at the bottom of this file switches it all off.
+   ===================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Scroll reveal (class names are toggled by useReveal) ---- */
+.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 28px), 0);
+}
+.is-in {
+  transition:
+    opacity 0.9s var(--ease-out) var(--reveal-delay, 0s),
+    transform 0.9s var(--ease-out) var(--reveal-delay, 0s);
+}
+
+/* Section headings: words rise out of a mask, the rule draws in, copy fades up. */
+.section-heading.reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+.section-heading .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.section-heading .word > span {
+  display: inline-block;
+  transition: transform 1s var(--ease-out);
+}
+.section-heading.reveal-pending .word > span {
+  transform: translateY(108%);
+}
+.section-heading .section-eyebrow,
+.section-heading > p {
+  transition:
+    opacity 0.8s var(--ease-out) 0.05s,
+    transform 0.8s var(--ease-out) 0.05s;
+}
+.section-heading > p {
+  transition-delay: 0.35s;
+}
+.section-heading.reveal-pending .section-eyebrow,
+.section-heading.reveal-pending > p {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.section-eyebrow::before {
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out) 0.1s;
+}
+.section-heading.reveal-pending .section-eyebrow::before {
+  transform: scaleX(0);
+}
+
+/* Project cards: image settles from a slight zoom. */
+.project-media img {
+  transition:
+    transform 0.7s var(--ease-out),
+    scale 0.7s var(--ease-out);
+}
+.project-media.reveal-pending img {
+  scale: 1.14;
+}
+
+/* ---- Header entrance ---- */
+.site-header {
+  animation: header-in 0.9s var(--ease-out) both;
+}
+@keyframes header-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* ---- Hero choreography ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.1);
+  }
+  to {
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+@keyframes frame-in {
+  from {
+    opacity: 0;
+    transform: translate(-18px, 18px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.hero-copy > * {
+  animation: rise 1s var(--ease-out) both;
+}
+.hero-copy > :nth-child(1) {
+  animation-delay: 0.15s;
+}
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.27s;
+}
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.42s;
+}
+.hero-copy > :nth-child(4) {
+  animation-delay: 0.52s;
+}
+.hero-copy > :nth-child(5) {
+  animation-delay: 0.62s;
+}
+.hero-copy > :nth-child(6) {
+  animation-delay: 0.72s;
+}
+.hero-portrait img {
+  animation: curtain 1.3s var(--ease-out) 0.2s both;
+}
+.hero-portrait::before {
+  animation: frame-in 1.1s var(--ease-out) 0.7s both;
+}
+.hero-portrait figcaption {
+  animation: rise 0.9s var(--ease-out) 1s both;
+}
+.hero-app-card {
+  animation:
+    pop 0.9s var(--ease-out) 1.1s both,
+    float 6s ease-in-out 2.2s infinite;
+}
+.hero-app-card:hover {
+  animation-play-state: running, paused;
+}
+.hero-proof > div {
+  animation: rise 0.9s var(--ease-out) both;
+}
+.hero-proof > div:nth-child(1) {
+  animation-delay: 0.9s;
+}
+.hero-proof > div:nth-child(2) {
+  animation-delay: 1s;
+}
+.hero-proof > div:nth-child(3) {
+  animation-delay: 1.1s;
+}
+.hero-proof > div:nth-child(4) {
+  animation-delay: 1.2s;
+}
+.availability > span {
+  position: relative;
+}
+.availability > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---- Marquee ---- */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-row {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee-row li {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 22px 34px 22px 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  white-space: nowrap;
+}
+.marquee-row li:nth-child(even) span {
+  font-style: italic;
+  color: var(--accent);
+}
+.marquee-row i {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- Cursor spotlight on cards ---- */
+.surface-card {
+  position: relative;
+  isolation: isolate;
+}
+.surface-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+.surface-card:hover::before {
+  opacity: 1;
+}
+#contact .surface-card::before {
+  display: none;
+}
+
+/* ---- Hover micro-interactions ---- */
+.primary-link svg,
+.hero-feature-link svg,
+.resume-link svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.primary-link:hover svg,
+.hero-feature-link:hover svg {
+  transform: translate(3px, -3px);
+}
+.resume-link:hover svg {
+  transform: translateY(2px);
+}
+.resume-link,
+.hero-feature-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.4s var(--ease-out);
+}
+.resume-link:hover,
+.hero-feature-link:hover {
+  background-size: 100% 1px;
+}
+.service-grid .surface-card > span svg,
+#certifications .surface-card svg,
+.uc-feature-icon svg {
+  transition: transform 0.5s var(--ease-out);
+}
+.service-grid .surface-card:hover > span svg,
+.uc-feature:hover .uc-feature-icon svg {
+  transform: rotate(-10deg) scale(1.18);
+}
+#certifications .surface-card:hover svg {
+  transform: rotate(360deg);
+}
+#writing .surface-card h3 {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.5s var(--ease-out);
+}
+#writing .surface-card:hover h3 {
+  background-size: 100% 1px;
+}
+#testimonials .surface-card svg {
+  transition: transform 0.5s var(--ease-out);
+}
+#testimonials .surface-card:hover svg {
+  transform: scale(1.25) rotate(-8deg);
+}
+.capability-grid .pill,
+.capability-grid .surface-card span.rounded-full {
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.capability-grid .surface-card span.rounded-full:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+.uc-campuses li {
+  transition: transform 0.5s var(--ease-out);
+}
+.uc-campuses li:hover {
+  transform: translateY(-4px);
+}
+#contact a.glass {
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+#contact a.glass:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--primary-foreground);
+}
+
+/* ---- Timeline + UniConnect ---- */
+.timeline-dot-active {
+  position: relative;
+}
+.timeline-dot-active::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.uc-phone[data-active="true"] .uc-phone-frame {
+  animation: float 7s ease-in-out infinite;
+}
+.uc-stage-glow {
+  animation: glow 7s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.7;
+  }
+}
+
 @media (min-width: 1600px) {
   .hero-section {
     padding-top: 175px;

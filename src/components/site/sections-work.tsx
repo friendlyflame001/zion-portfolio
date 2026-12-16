@@ -1,8 +1,8 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useState } from "react";
 import { ArrowUpRight, Download, Github } from "lucide-react";
 const portraitAsset = { url: "/images/zion-portrait-september-2026.jpg" };
-import { Counter, GlassCard, Pill, Reveal, SectionHeading } from "./primitives";
+import { Counter, GlassCard, Pill, Reveal, SectionHeading, useReveal } from "./primitives";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ Hero */
@@ -15,6 +15,9 @@ const HERO_PROOF = [
 ];
 
 export function Hero() {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const portraitY = useTransform(scrollY, [0, 900], [0, reduce ? 0 : -48]);
   return (
     <section id="top" className="hero-section">
       <div className="hero-layout">
@@ -47,7 +50,7 @@ export function Hero() {
             See UniConnect <ArrowUpRight size={17} />
           </a>
         </div>
-        <figure className="hero-portrait">
+        <motion.figure className="hero-portrait" style={{ y: portraitY }}>
           <img
             src={portraitAsset.url}
             alt="Portrait of Zion Oguntade, full stack developer and product designer"
@@ -79,7 +82,7 @@ export function Hero() {
             </div>
             <span>Lagos, NG</span>
           </figcaption>
-        </figure>
+        </motion.figure>
       </div>
       <dl className="hero-proof proof-list">
         {HERO_PROOF.map((p) => (
@@ -307,6 +310,57 @@ const PROJECTS: Project[] = [
 
 const FILTERS = ["All", "Web App", "Design", "Branding"] as const;
 
+function ProjectCard({ project: p, index: i }: { project: Project; index: number }) {
+  // Cards sit in a two column grid, so odd and even columns stagger slightly.
+  const imageRef = useReveal<HTMLDivElement>((i % 2) * 0.08, 36);
+  const bodyRef = useReveal<HTMLDivElement>((i % 2) * 0.08 + 0.12, 20);
+
+  return (
+    <motion.article
+      layout
+      initial={false}
+      transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+      className="group glass card-hover overflow-hidden rounded-2xl"
+    >
+      <div ref={imageRef} className="project-media relative aspect-[16/10] overflow-hidden">
+        <img
+          src={p.image}
+          alt={`${p.title} project cover`}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
+        <span className="absolute top-3 left-3 rounded-full glass px-3 py-1 text-xs">
+          {p.category}
+        </span>
+      </div>
+      <div ref={bodyRef} className="p-6">
+        <h3 className="font-display text-lg font-semibold">{p.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {p.tech.map((t) => (
+            <Pill key={t}>{t}</Pill>
+          ))}
+        </div>
+        <div className="mt-6 flex items-center gap-4 text-sm">
+          <a
+            href="https://example.com"
+            className="inline-flex items-center gap-1.5 text-accent transition-opacity hover:opacity-80"
+          >
+            Live Demo <ArrowUpRight className="size-4" />
+          </a>
+          <a
+            href="https://github.com"
+            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          >
+            GitHub <Github className="size-4" />
+          </a>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const visible = PROJECTS.filter((p) => filter === "All" || p.category === filter);
@@ -351,51 +405,7 @@ export function Projects() {
 
         <motion.div layout className="project-grid mt-12 grid gap-10 md:grid-cols-2">
           {visible.map((p, i) => (
-            <motion.article
-              layout
-              key={p.title}
-              initial={false}
-              transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="group glass card-hover overflow-hidden rounded-2xl"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img
-                  src={p.image}
-                  alt={`${p.title} project cover`}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
-                <span className="absolute top-3 left-3 rounded-full glass px-3 py-1 text-xs">
-                  {p.category}
-                </span>
-              </div>
-              <div className="p-6">
-                <h3 className="font-display text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.tech.map((t) => (
-                    <Pill key={t}>{t}</Pill>
-                  ))}
-                </div>
-                <div className="mt-6 flex items-center gap-4 text-sm">
-                  <a
-                    href="https://example.com"
-                    className="inline-flex items-center gap-1.5 text-accent transition-opacity hover:opacity-80"
-                  >
-                    Live Demo <ArrowUpRight className="size-4" />
-                  </a>
-                  <a
-                    href="https://github.com"
-                    className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    GitHub <Github className="size-4" />
-                  </a>
-                </div>
-              </div>
-            </motion.article>
+            <ProjectCard key={p.title} project={p} index={i} />
           ))}
         </motion.div>
       </div>
